@@ -4,16 +4,20 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\SubCategory;
+use App\Models\Category;
 
 class SubCategoryController extends Controller
 {
      public function index()
     {
-        return view('admin.sub_category.create');
+       $category =Category::all();
+        return view('admin.sub_category.create', compact('category'));
     }
 
     public function manage()
     {
-        return view('admin.sub_category.manage');
+        $subcategories = SubCategory::all();
+        return view('admin.sub_category.manage', compact('subcategories'));
     }
 }

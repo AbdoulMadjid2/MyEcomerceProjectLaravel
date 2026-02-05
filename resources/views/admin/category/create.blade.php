@@ -8,7 +8,7 @@ categorie create
 			<h5 class="card-title mb-0">Create Category</h5>
 		</div>
 		<div class="card-body">
-            <form action="" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('category.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="mb-3">
                     <label class="form-label" for="category_name">Category Name</label>

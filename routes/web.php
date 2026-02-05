@@ -13,6 +13,7 @@ use App\Http\Controllers\seller\SellerProductController;
 use App\Http\Controllers\seller\SellerStoreController;
 use App\Http\Controllers\customer\CustomerMainController;
 use App\Http\Controllers\PPController;
+use App\Http\Controllers\PPSubController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -50,10 +51,16 @@ Route::middleware(['auth', 'verified', 'rolemanger:admin'])->group(function () {
      Route::get('/discount/manage', 'manage')->name('discount.manage');
     });
     Route::controller(PPController::class)->group(function () {
-     Route::get('/category/create', 'store')->name('category.create');
+     Route::post('/category/store', 'store')->name('category.store');
      Route::get('/category/{id}', 'edit')->name('category.edit');
      Route::put('/category/update/{id}', 'update')->name('category.update');
      Route::delete('/category/{id}', 'destroy')->name('category.destroy');
+    });
+    Route::controller(PPSubController::class)->group(function () {
+     Route::post('/subcategory/store', 'store')->name('subcategory.store');
+     Route::get('/subcategory/{id}', 'edit')->name('subcategory.edit');
+     Route::put('/subcategory/update/{id}', 'update')->name('subcategory.update');
+     Route::delete('/subcategory/{id}', 'destroy')->name('subcategory.destroy');
     });
 });
 });

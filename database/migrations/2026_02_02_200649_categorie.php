@@ -14,8 +14,6 @@ return new class extends Migration
         Schema::create('categorie', function (Blueprint $table) {
             $table->id();
             $table->string('category_name');
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('modify_at')->nullable();
         });
     }
 
