@@ -22,8 +22,8 @@ class PPSubController extends Controller
     }
     public function edit($id){
         $subcategory = SubCategory::find($id);
-        $category = Category::all();
-        return view('admin.sub_category.edit', compact('subcategory', 'category'));
+        $categories = Category::all();
+        return view('admin.sub_category.edit', compact('subcategory', 'categories'));
     }
     public function update(Request $request, $id){
         $request->validate([

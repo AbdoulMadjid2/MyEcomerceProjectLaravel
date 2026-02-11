@@ -21,6 +21,7 @@ sub categorie create
                     @foreach($category as $categori)
                         <option value="{{ $categori->id }}">{{ $categori->category_name }}</option>
                     @endforeach
+                    </select>
                 </div>
                     <button type="submit" class="btn btn-primary">Create Sub Category</button>
             </form>

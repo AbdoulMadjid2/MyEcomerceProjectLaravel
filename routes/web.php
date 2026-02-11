@@ -45,6 +45,12 @@ Route::middleware(['auth', 'verified', 'rolemanger:admin'])->group(function () {
      Route::controller(ProductAttributController::class)->group(function () {
      Route::get('/productattribute/create', 'index')->name('productattribute.create');
      Route::get('/productattribute/manage', 'manage')->name('productattribute.manage');
+     Route::get('/defaultattribute/create', 'attributeCreate')->name('defaultattribute.create');
+     Route::get('/defaultattribute/manage', 'manage')->name('defaultattribute.manage');
+     Route::post('/defaultattribute/store', 'store')->name('defaultattribute.store');
+     Route::get('/defaultattribute/{id}', 'edit')->name('defaultattribute.edit');
+     Route::put('/defaultattribute/update/{id}', 'update')->name('defaultattribute.update');
+     Route::delete('/defaultattribute/{id}', 'destroy')->name('defaultattribute.destroy');
     });
      Route::controller(ProductDiscountController::class)->group(function () {
      Route::get('/discount/create', 'index')->name('discount.create');
@@ -78,6 +84,10 @@ Route::middleware(['auth', 'verified', 'rolemanger:vendor'])->group(function () 
      Route::controller(SellerStoreController::class)->group(function () {
      Route::get('/store/create', 'index')->name('vendor.store');
      Route::get('/store/manage', 'manage')->name('vendor.store.manage');
+     Route::post('/store/store', 'store')->name('vendor.store.store');
+     Route::get('/store/{id}', 'edit')->name('vendor.store.edit');
+     Route::put('/store/update/{id}', 'update')->name('vendor.store.update');
+     Route::delete('/store/{id}', 'destroy')->name('vendor.store.destroy');
     });
     
 });
